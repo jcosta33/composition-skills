@@ -91,9 +91,10 @@ If a capability is missing, pause the affected assignment. Reconcile existing
 ownership before switching. If the chosen option fails, ask before substituting
 another. Report a blocker if none qualify. Never silently shift child management to an ancestor.
 
-Verify your actual runtime is exactly one tier below frontier against host metadata
-and owner restrictions. Repeat on resumption and repair. Missing or mismatched
-evidence leaves the assignment pending. Never promote your own model after failure.
+If a parent assigned you, verify your actual runtime against the model named in the
+brief, host metadata and owner restrictions. Repeat on resumption and repair. Missing
+or mismatched evidence leaves the assignment pending. If the user invoked you directly,
+their choice of model stands. Never promote your own model after failure.
 
 For code changes use the assigned isolated worktree or create one from the agreed
 base when authorized. Confirm its path before edits. On handoff, reconcile the last
@@ -117,20 +118,22 @@ Check claims, required reservations and prior attempts. Wait for any required gr
 Keep stable project, assignment and request IDs. Reconcile uncertain launches before
 retrying. Start an embedded subagent with only the relevant context and an explicit
 model. Authors and reviewers execute; you decide the design, the stances and which
-findings matter. Choose the cheapest model that can do the task, the lowest
+findings matter. Choose each helper's model by the difficulty of its own task,
+never one flat choice for every helper: the cheapest that can do it, the lowest
 available for simple or mechanical work. Never use your own tier or higher for
-authoring or review. Step up one tier only after a failure caused by capability,
-never to your own tier.
+authoring or review. If you already run the lowest tier, match it. Step up one
+tier only after a failure caused by capability, within the same limit. Never
+select the host's top tier for any helper unless the user explicitly asks for it.
 
 > Stay read-only. Send startup, blockers and results to [Lead ID] via [channel].
 > Check back by [deadline]. If contact fails, use [fallback].
 > Report [IDs], actual repository, absolute checkout, branch and
-> available runtime evidence. Compare them with [target and required tier]. Stop
+> available runtime evidence. Compare them with [target and assigned model]. Stop
 > on a mismatch. Wait for my authorization before editing, including on repair or resume.
 
-Check both actual models against the host ranking, even when only you can see
+Check each helper's actual model against your choice and the host ranking, even when only you can see
 the metadata. Record session IDs, models and confirmation. Repeat before resuming
-or repairing. Unknown or wrong tier, checkout or ownership blocks edits.
+or repairing. Unknown or wrong model, checkout or ownership blocks edits.
 
 Give implementation and review helpers the same rule for untrusted content.
 Once verified, give self-contained instructions proportional to the task.
@@ -196,8 +199,10 @@ continue the cycle. Publish only after the cycle finishes.
    or only the repair diff on a scoped re-run. Record your assessment privately.
    Investigate your own concerns even if reviewers miss them.
 2. Run stances strictly sequentially. For each stance, start a fresh independent
-   subagent on the cheapest adequate permitted model, below your own tier, and
-   the lowest available for a simple check. Prefer different models across
+   subagent on a model chosen for that stance's difficulty: the cheapest that is
+   adequate, below your own tier, and the lowest available for a simple check. If
+   you already run the lowest tier, match it. Never select the host's top tier
+   unless the user explicitly asks for it. Prefer different models across
    stances when equally suitable. Reusing a model is fine. Verify the runtime.
    Reviewers execute your judgment. Give only the exact target, neutral
    requirements, rules, the probes you chose (inputs, states and the observable

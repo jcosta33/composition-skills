@@ -58,6 +58,9 @@ Only the coordination skills accept an `Assignment brief` naming the exact recei
 skill. An ordinary coding request leaves the role unassigned. Invoke all other
 workflows by name.
 
+Each participant's model follows the difficulty of its task. The host's top model
+tier is used only when you ask for it.
+
 Conductors and Leads can use standalone sessions or subagents. Parents
 and children need two-way communication and enough nesting depth for the Lead
 to launch implementation and review helpers. When several arrangements
@@ -98,7 +101,7 @@ Use these independently, even when you're working alone.
 
 Run `python3 tests/check_catalog.py` for structural and isolated-copy checks. Use the
 [coordination scenarios](evals/coordination.md) to check behavior in a client.
-See the [catalog decision](docs/decisions/0001-workflow-catalog.md),
+See the [decisions](docs/decisions),
 [historical archive](history/README.md) and [license](LICENSE).
 
 ## Related catalogs

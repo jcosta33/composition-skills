@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Revolver
 
-Review a change or document one risk at a time. Give each risk to a fresh reviewer and resolve every finding before the next review. Keep single-claim verification separate.
+Review a change or document one risk at a time. Give each risk to a fresh reviewer. Check and classify every finding before the next review, then repair confirmed findings together once every risk has been reviewed. Keep single-claim verification separate.
 
 Stay within the review request. Review alone grants no authority to edit, publish,
 approve or merge. For a review-only request, return confirmed findings to the
@@ -34,8 +34,10 @@ the cycle. Review a repair after publication with the cycle's scoped re-runs.
    or only the repair diff on a scoped re-run. Record your assessment privately.
    Investigate your own concerns even if reviewers miss them.
 2. Run stances strictly sequentially. For each stance, start a fresh independent
-   subagent on the cheapest adequate permitted model, below your own tier, and
-   the lowest available for a simple check. Prefer different models across
+   subagent on a model chosen for that stance's difficulty: the cheapest that is
+   adequate, below your own tier, and the lowest available for a simple check. If
+   you already run the lowest tier, match it. Never select the host's top tier
+   unless the user explicitly asks for it. Prefer different models across
    stances when equally suitable. Reusing a model is fine. Verify the runtime.
    Reviewers execute your judgment. Give only the exact target, neutral
    requirements, rules, the probes you chose (inputs, states and the observable

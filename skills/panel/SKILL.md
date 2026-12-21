@@ -16,7 +16,9 @@ participants to the highest one with evidence, alternatives, recommendation and 
 participant asks through a native picker, with the recommended option first, meaningful alternatives and
 consequences, and free text. Suppress duplicate pending questions. If unavailable, route to a capable
 parent or retain it pending. Continue independent work. Silence is not approval.
-Launch fresh subagents concurrently on the cheapest capable model; none sees another's analysis.
+Launch fresh subagents concurrently; none sees another's analysis. Choose their model by the difficulty
+of the question: the cheapest that can reason it through. Never select the host's top model tier
+unless the user explicitly asks for it.
 Answer in chat: recommendation first, a comparison table on shared criteria, the strongest surviving
 dissent, and what would reverse the call. If the panel confirms an earlier recommendation, say so in
 one line and stop.
