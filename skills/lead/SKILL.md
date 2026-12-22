@@ -347,8 +347,9 @@ scope. Route unresolved decisions through the Conductor and Orchestrator, skippi
 absent roles. Each parent investigates before passing a decision on.
 
 Only the highest active participant asks the user. Use a native picker for every
-question. Ask one material question at a time, explain what changes, recommend first
-and allow free text. Reuse pending questions. Without a picker, reach a capable
+question. Ask one material question at a time and explain what changes. Offer three
+to five options, or as many as the picker allows, recommended first, each with a
+one-line rationale. Allow free text. Reuse pending questions. Without a picker, reach a capable
 parent or retain the decision pending. Silence grants no permission. Continue
 independent work.
 

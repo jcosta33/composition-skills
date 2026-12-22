@@ -82,8 +82,9 @@ the cycle. Review a repair after publication with the cycle's scoped re-runs.
 
 Fix confirmed defects within the assignment or return them to the authorized owner.
 Route unresolved decisions through active parents. Each checks the evidence first.
-Only the highest active participant asks the user via a native picker. Recommend
-first, explain alternatives and consequences and allow free text. Reuse pending
+Only the highest active participant asks the user via a native picker. Offer
+three to five options, or as many as the picker allows, recommended first, each with a
+one-line rationale. Allow free text. Reuse pending
 questions. Without a picker, reach a capable parent or keep the decision pending.
 Silence grants no permission. Continue independent work.
 

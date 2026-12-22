@@ -13,8 +13,8 @@ List the options, always including keeping the current behaviour, and name each 
 decision is the owner's call: flag it as historical context, never recommend it. If a new material
 question is needed, first resolve what evidence and delegated judgment allow, then route it through active
 participants to the highest one with evidence, alternatives, recommendation and consequences. Only that
-participant asks through a native picker, with the recommended option first, meaningful alternatives and
-consequences, and free text. Suppress duplicate pending questions. If unavailable, route to a capable
+participant asks through a native picker, with three to five options, or as many as it allows,
+recommended first, each with a one-line rationale, and free text. Suppress duplicate pending questions. If unavailable, route to a capable
 parent or retain it pending. Continue independent work. Silence is not approval.
 Launch fresh subagents concurrently; none sees another's analysis. Choose their model by the difficulty
 of the question: the cheapest that can reason it through. Never select the host's top model tier

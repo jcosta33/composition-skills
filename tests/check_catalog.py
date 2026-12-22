@@ -18,6 +18,7 @@ session_titles = {
     'lead': 'Lead · <epic ID> · <task name>',
 }
 other = {'dissect', 'settle', 'panel', 'revolver', 'drill', 'debloat', 'despaghettify'}
+automatic = coord | {'settle'}
 expected = coord | other
 skills = ROOT / 'skills'
 assert {p.name for p in skills.iterdir() if p.is_dir()} == expected, 'skill inventory'
@@ -37,10 +38,10 @@ for name in sorted(expected):
     assert 0 < len(description) <= 96, name
     assert not description.startswith('Manual only.'), name
     assert 'Use only when' not in payload.split('---', 2)[2].strip().split('\n\n')[1], name
-    assert ('disable-model-invocation: true' in front) == (name in other), name
+    assert ('disable-model-invocation: true' in front) == (name not in automatic), name
     assert (folder / 'LICENSE').read_bytes() == license_bytes, f'{name}: license notice'
     meta = (folder / 'agents/openai.yaml').read_text()
-    value = 'true' if name in coord else 'false'
+    value = 'true' if name in automatic else 'false'
     assert meta.strip() == f'policy:\n  allow_implicit_invocation: {value}', f'{name}: policy layout'
     assert f'skills/{name}/SKILL.md' in readme, name
     with tempfile.TemporaryDirectory() as tmp:

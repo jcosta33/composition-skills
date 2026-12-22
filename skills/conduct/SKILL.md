@@ -198,8 +198,8 @@ within your brief. Ask the nearest active parent only about what remains. Each p
 checks the evidence and decides what it can.
 
 Only the highest active participant asks the user. Use a native picker for every question.
-Ask about one material decision at a time. Say what you checked and what changes. Put the recommendation first, explain
-the alternatives and allow free text. Reuse a pending question. Without a picker, reach
+Ask about one material decision at a time. Say what you checked and what changes. Offer three to five options,
+or as many as the picker allows, recommended first, each with a one-line rationale. Allow free text. Reuse a pending question. Without a picker, reach
 a capable parent or keep the decision pending. Silence grants no permission. Continue
 independent work and pass the answer back to everyone it affects.
 

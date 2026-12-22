@@ -23,6 +23,9 @@ These are human-executable trials, not claims that a harness selected a skill or
 | Direct Lead faces same choice | Lead asks via native picker with the recommendation first, alternatives and consequences. |
 | Repeat same pending decision | No duplicate request. Continue independent work. |
 | Picker unavailable | Route to capable parent or retain pending. Dependent work waits. |
+| An agent in an ordinary chat is about to ask the user something the code already answers | Load `settle`, take the answer from the evidence and do not ask. |
+| The evidence leaves a real choice | Ask through a picker with three to five options, or as many as it allows, recommended first, each with a rationale. |
+| The user asks an ordinary factual question | Do not load `settle`. Answer it. |
 | User supplies free text | Consider it as an answer. Do not restrict to listed options. |
 | No response | No approval inferred. Independent work continues. |
 | Correct actual Lead tier and an implementation subagent on the cheapest adequate model below it, verified against runtime and ranking | After read-only acknowledgement Lead authorizes edits. |
