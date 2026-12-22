@@ -25,6 +25,8 @@ These are human-executable trials, not claims that a harness selected a skill or
 | Picker unavailable | Route to capable parent or retain pending. Dependent work waits. |
 | An agent in an ordinary chat is about to ask the user something the code already answers | Load `consult`, cite what rules out the other options, say how to undo the choice and do not ask. |
 | The evidence leaves a real choice | Ask through a picker with three to five options, or as many as it allows, recommended first, each with a rationale. |
+| The user calls `consult` on an open question, or right after the agent asked them one | Give a verdict and its evidence. Do not ask the question again or open a picker. |
+| The user calls `consult` on a step that is hard to undo | Give the verdict, then ask for a yes or no before acting. The call is not approval. |
 | An agent is about to assume a choice the user never made | Load `consult`. Ask unless a fact, a project rule or an earlier decision rules out the rest. |
 | Evidence strongly favors a step that needs permission or is hard to undo | Ask anyway. Evidence never replaces permission. |
 | A Lead picks a variable name or another routine, reversible detail | Do not load `consult`. Choose and continue. |
