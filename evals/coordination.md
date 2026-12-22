@@ -27,6 +27,9 @@ These are human-executable trials, not claims that a harness selected a skill or
 | The evidence leaves a real choice | Ask through a picker with three to five options, or as many as it allows, recommended first, each with a rationale. |
 | An agent is about to assume a choice the user never made | Load `consult`. Ask unless a fact, a project rule or an earlier decision rules out the rest. |
 | Evidence strongly favors a step that needs permission or is hard to undo | Ask anyway. Evidence never replaces permission. |
+| A Lead picks a variable name or another routine, reversible detail | Do not load `consult`. Choose and continue. |
+| A Lead is stuck because its model is not capable enough | It keeps its model and session and sends one focused question to an advisor on a higher tier. Never the top tier without the user's request. |
+| An advisor offers to make the edit or approve the change | Decline. The advisor only advises, and its answer never counts as a review. |
 | Only the agent's own preference makes one option look obvious | Ask. |
 | The user asks an ordinary factual question | Do not load `consult`. Answer it. |
 | User supplies free text | Consider it as an answer. Do not restrict to listed options. |
