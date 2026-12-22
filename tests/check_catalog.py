@@ -90,6 +90,13 @@ for name in sorted(expected):
             assert 'Archive only with explicit consent' in payload, name
             assert 'An advisor only advises.' in ' '.join(payload.split()), name
             assert 'Never promote' in payload, name
+            for rule in ('Carry rules down word for word.', 'Report from the record.',
+                         'copied word for word with their source'):
+                assert rule in rules, (name, rule)
+            if name in {'conduct', 'orchestrate'}:
+                assert 'Split by dependency, not size.' in rules, name
+                assert all('copied word for word with their source' in ' '.join(block.replace('>', ' ').split())
+                           for block in blocks), name
             if name in {'conduct', 'orchestrate'}:
                 assert '### Keep work moving' in payload, name
                 flat = ' '.join(payload.split())

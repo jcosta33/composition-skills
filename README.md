@@ -1,5 +1,9 @@
 # Composition skills
 
+Composition is a set of skills for directing coding agents, from one pull request to
+several teams working in parallel. The same catalog has skills for designing,
+comparing, reviewing and cleaning up work on your own.
+
 **You’re the Composer.** You choose the outcome and where the work should stop.
 Start with the smallest team that can get you there. A single pull request usually
 needs only `/lead`.
@@ -13,6 +17,18 @@ one per PR or task.
 An **epic** is a bundle of related specs.
 Each card shows the role above an example session name. The tree branches in pairs
 here. Use as many agents as the work needs.
+
+## Install
+
+Install the catalog globally or pick one skill.
+
+```sh
+npx skills add jcosta33/composition-skills -g
+npx skills add jcosta33/composition-skills --skill lead -g
+```
+
+Run `npx skills update -g` later to get new versions. Start a skill by
+name, such as `/lead` in Claude Code or `$lead` in Codex.
 
 ## Coordination · Where to start
 
@@ -28,8 +44,8 @@ Collaboration Orchestrator coordinates with the Comments Conductor to
 resolve what happens when someone mentions a muted participant.
 
 **Briefs travel down.** Give each participant an outcome, boundaries and a way to
-tell when the job is done. **Questions travel up.** Each parent checks the evidence
-and resolves what it can. Only the highest active participant brings a remaining
+tell when the job is done. Limits and permissions are copied word for word at every
+level. **Questions travel up.** Each parent checks the evidence and resolves what it can. Only the highest active participant brings a remaining
 decision to you through a picker.
 
 ## Inside a Lead’s task
@@ -59,7 +75,8 @@ skill. An ordinary coding request leaves the role unassigned. `consult` can star
 its own before an agent asks you to choose or chooses for you. Call it yourself to get a verdict. Invoke all other workflows by name.
 
 Each participant's model follows the difficulty of its task. The host's top model
-tier is used only when you ask for it.
+tier is used only when you ask for it. An agent that gets stuck keeps its model and
+asks a stronger one for advice.
 
 Conductors and Leads can use standalone sessions or subagents. Parents
 and children need two-way communication and enough nesting depth for the Lead
@@ -78,22 +95,13 @@ archiving completed Conductor or Lead sessions.
 
 </details>
 
-## Install
-
-Install the catalog globally or pick one skill.
-
-```sh
-npx skills add jcosta33/composition-skills -g
-npx skills add jcosta33/composition-skills --skill lead -g
-```
-
 ## Other workflows
 
 Use these independently, even when you're working alone.
 
 | Purpose | Skills |
 | --- | --- |
-| Reasoning | [dissect](skills/dissect/SKILL.md) traces a code path end to end. [consult](skills/consult/SKILL.md) settles a question from the evidence when you call it. Before an agent asks you to choose, it checks whether the evidence already leaves one answer. |
+| Reasoning | [dissect](skills/dissect/SKILL.md) traces a code path end to end. [consult](skills/consult/SKILL.md) settles a question from the evidence when you call it. Before an agent asks you to choose, it checks whether the evidence already leaves one answer. It never stands in for your permission. |
 | Review | [panel](skills/panel/SKILL.md) compares options independently. [revolver](skills/revolver/SKILL.md) reviews one risk at a time using the cycle above. |
 | Design and improvement | [drill](skills/drill/SKILL.md) defines the smallest viable change. [debloat](skills/debloat/SKILL.md) tightens prose. [despaghettify](skills/despaghettify/SKILL.md) untangles code while preserving behavior. |
 
@@ -104,12 +112,13 @@ Run `python3 tests/check_catalog.py` for structural and isolated-copy checks. Us
 See the [decisions](docs/decisions),
 [historical archive](history/README.md) and [license](LICENSE).
 
-## Related catalogs
+## Related projects
 
-Each catalog works independently. For claim verification use
+Each project works independently. For claim verification use
 [`yousure`](https://github.com/jcosta33/jam-skills/tree/main/skills/yousure) in Jam.
 
-| Catalog | Use | Install |
+| Project | Use | Install |
 | --- | --- | --- |
 | [jam-skills](https://github.com/jcosta33/jam-skills) | Short conversational tasks such as judging a proposal or reporting progress. | `npx skills add jcosta33/jam-skills -g` |
 | [corpus-skills](https://github.com/jcosta33/corpus-skills) | Durable Markdown specs, audits, research and epics. | `npx skills add jcosta33/corpus-skills -g` |
+| [tracks-cli](https://github.com/jcosta33/tracks-cli) | A CLI that takes a change from an isolated Git worktree through review to merge. | [Build from source](https://github.com/jcosta33/tracks-cli#build-and-set-up) |
