@@ -28,8 +28,8 @@ Collaboration Orchestrator coordinates with the Comments Conductor to
 resolve what happens when someone mentions a muted participant.
 
 **Briefs travel down.** Give each participant an outcome, boundaries and a way to
-tell when the job is done. **Questions travel up.** Each parent checks the evidence
-and resolves what it can. Only the highest active participant brings a remaining
+tell when the job is done. Limits and permissions are copied word for word at every
+level. **Questions travel up.** Each parent checks the evidence and resolves what it can. Only the highest active participant brings a remaining
 decision to you through a picker.
 
 ## Inside a Lead’s task
