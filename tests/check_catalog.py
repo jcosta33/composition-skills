@@ -38,6 +38,8 @@ for name in sorted(expected):
     # consult's description carries its consent safeguard, so it may run longer.
     assert 0 < len(description) <= (180 if name == 'consult' else 96), name
     if name == 'consult':
+        assert 'Called by the user, settles the question' in description, name
+        assert 'A verdict is not permission.' in payload, name
         assert 'Never stands in for permission' in description, name
     assert not description.startswith('Manual only.'), name
     assert 'Use only when' not in payload.split('---', 2)[2].strip().split('\n\n')[1], name

@@ -56,7 +56,7 @@ decision to you through a picker.
 
 Only the coordination skills accept an `Assignment brief` naming the exact receiving
 skill. An ordinary coding request leaves the role unassigned. `consult` can start on
-its own before an agent asks you to choose or chooses for you. Invoke all other workflows by name.
+its own before an agent asks you to choose or chooses for you. Call it yourself to get a verdict. Invoke all other workflows by name.
 
 Each participant's model follows the difficulty of its task. The host's top model
 tier is used only when you ask for it.
@@ -93,7 +93,7 @@ Use these independently, even when you're working alone.
 
 | Purpose | Skills |
 | --- | --- |
-| Reasoning | [dissect](skills/dissect/SKILL.md) traces a code path end to end. [consult](skills/consult/SKILL.md) checks the evidence behind a choice, then asks you unless only one answer is left. |
+| Reasoning | [dissect](skills/dissect/SKILL.md) traces a code path end to end. [consult](skills/consult/SKILL.md) settles a question from the evidence when you call it. Before an agent asks you to choose, it checks whether the evidence already leaves one answer. |
 | Review | [panel](skills/panel/SKILL.md) compares options independently. [revolver](skills/revolver/SKILL.md) reviews one risk at a time using the cycle above. |
 | Design and improvement | [drill](skills/drill/SKILL.md) defines the smallest viable change. [debloat](skills/debloat/SKILL.md) tightens prose. [despaghettify](skills/despaghettify/SKILL.md) untangles code while preserving behavior. |
 
