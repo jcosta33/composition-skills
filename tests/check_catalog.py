@@ -17,8 +17,8 @@ session_titles = {
     'conduct': 'Conductor · <epic ID> · <epic name>',
     'lead': 'Lead · <epic ID> · <task name>',
 }
-other = {'dissect', 'settle', 'panel', 'revolver', 'drill', 'debloat', 'despaghettify'}
-automatic = coord | {'settle'}
+other = {'dissect', 'consult', 'panel', 'revolver', 'drill', 'debloat', 'despaghettify'}
+automatic = coord | {'consult'}
 expected = coord | other
 skills = ROOT / 'skills'
 assert {p.name for p in skills.iterdir() if p.is_dir()} == expected, 'skill inventory'
@@ -35,7 +35,10 @@ for name in sorted(expected):
     assert re.search(r'^name: ' + name + r'$', front, re.M), name
     description = next(line.removeprefix('description: ') for line in front.splitlines()
                        if line.startswith('description: '))
-    assert 0 < len(description) <= 96, name
+    # consult's description carries its consent safeguard, so it may run longer.
+    assert 0 < len(description) <= (170 if name == 'consult' else 96), name
+    if name == 'consult':
+        assert 'Never stands in for permission' in description, name
     assert not description.startswith('Manual only.'), name
     assert 'Use only when' not in payload.split('---', 2)[2].strip().split('\n\n')[1], name
     assert ('disable-model-invocation: true' in front) == (name not in automatic), name
