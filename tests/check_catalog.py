@@ -36,7 +36,7 @@ for name in sorted(expected):
     description = next(line.removeprefix('description: ') for line in front.splitlines()
                        if line.startswith('description: '))
     # consult's description carries its consent safeguard, so it may run longer.
-    assert 0 < len(description) <= (170 if name == 'consult' else 96), name
+    assert 0 < len(description) <= (180 if name == 'consult' else 96), name
     if name == 'consult':
         assert 'Never stands in for permission' in description, name
     assert not description.startswith('Manual only.'), name

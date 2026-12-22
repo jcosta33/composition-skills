@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Debloat
 
-Tighten documents, instructions and messages. Preserve every fact, rule and warning. Leave source code, commit messages and required repository forms alone.
+Tighten documents, instructions and messages. Preserve every fact, binding rule and warning. Leave source code, commit messages and required repository forms alone.
 
 1. Before editing, list every fact, rule, command, identifier, warning, and required heading the text
    carries.
@@ -16,4 +16,4 @@ Tighten documents, instructions and messages. Preserve every fact, rule and warn
    including permissions, exceptions and acceptance conditions, even when they match a default. Write each remaining rule as "If C, do X" with no hedge, put the
    most important rules first, and flag rules that contradict each other or no longer match the code.
    If more than ten load-bearing rules remain, name the ones you would cut instead of cutting them.
-4. Check the result against the list and restore anything missing, except the rules cut in step 3.
+4. Check the result against the list and restore anything missing, except the advice cut in step 3.
