@@ -1,5 +1,7 @@
 # 0003: Authors and reviewers are cheap hands
 
+> Updated by [0004](0004-models-by-difficulty.md): model choice follows task difficulty.
+
 The Lead decides the design, the stances and which findings matter. Implementation
 and review subagents execute that judgment, so they run on the cheapest model that
 can do the task: the lowest available for simple or mechanical work, and never the

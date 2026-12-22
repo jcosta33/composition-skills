@@ -17,7 +17,8 @@ session_titles = {
     'conduct': 'Conductor · <epic ID> · <epic name>',
     'lead': 'Lead · <epic ID> · <task name>',
 }
-other = {'dissect', 'settle', 'panel', 'revolver', 'drill', 'debloat', 'despaghettify'}
+other = {'dissect', 'consult', 'panel', 'revolver', 'drill', 'debloat', 'despaghettify'}
+automatic = coord | {'consult'}
 expected = coord | other
 skills = ROOT / 'skills'
 assert {p.name for p in skills.iterdir() if p.is_dir()} == expected, 'skill inventory'
@@ -34,13 +35,16 @@ for name in sorted(expected):
     assert re.search(r'^name: ' + name + r'$', front, re.M), name
     description = next(line.removeprefix('description: ') for line in front.splitlines()
                        if line.startswith('description: '))
-    assert 0 < len(description) <= 96, name
+    # consult's description carries its consent safeguard, so it may run longer.
+    assert 0 < len(description) <= (170 if name == 'consult' else 96), name
+    if name == 'consult':
+        assert 'Never stands in for permission' in description, name
     assert not description.startswith('Manual only.'), name
     assert 'Use only when' not in payload.split('---', 2)[2].strip().split('\n\n')[1], name
-    assert ('disable-model-invocation: true' in front) == (name in other), name
+    assert ('disable-model-invocation: true' in front) == (name not in automatic), name
     assert (folder / 'LICENSE').read_bytes() == license_bytes, f'{name}: license notice'
     meta = (folder / 'agents/openai.yaml').read_text()
-    value = 'true' if name in coord else 'false'
+    value = 'true' if name in automatic else 'false'
     assert meta.strip() == f'policy:\n  allow_implicit_invocation: {value}', f'{name}: policy layout'
     assert f'skills/{name}/SKILL.md' in readme, name
     with tempfile.TemporaryDirectory() as tmp:
@@ -67,7 +71,9 @@ for name in sorted(expected):
             assert sorted(actual) == [[target] for target in receivers[name]], (name, actual)
             assert all('unavailable' in block and 'stop' in block.lower() for block in blocks), name
             assert 'native picker' in payload.lower() and 'silence' in payload.lower(), name
-            assert 'one tier below' in payload
+            assert "Never select the host's top" in ' '.join(payload.split()), name
+            assert 'never one flat choice' in ' '.join(payload.split()), name
+            assert 'exactly one tier below frontier' not in ' '.join(payload.split()), name
             assert not re.search(r'\b(?:Delegators?|Workers?|Coders?|Performers?|Producers?)\b|`(?:work|delegate|perform|produce)`', payload), name
             assert all('two-way communication' in block and 'direct your own' in block
                        and 'chosen arrangement and scope' in block
@@ -133,7 +139,7 @@ def review_cycle(name):
 cycle = review_cycle('lead')
 assert cycle == review_cycle('revolver'), 'review rules diverged'
 for rule in ('start with three', 'strictly sequentially', 'fresh independent',
-             'cheapest adequate', 'every stance once before repeating any',
+             'cheapest that is adequate', 'every stance once before repeating any',
              'concrete breakage can decide', 'once as a sweep, not as a stance',
              'pre-existing', 'Without evidence for another class, a finding is blocking',
              '`touched: <path or property>` or `untouched`', 'Scope the re-run to the repair diff',
@@ -144,6 +150,7 @@ for rule in ('start with three', 'strictly sequentially', 'fresh independent',
              'Before reading any reviewer report', 'observable failure',
              'whether the check observes', 'Reproduce blockers',
              'Scale stances with size and risk', 'needs one, or none where the project',
+             "chosen for that stance's difficulty", "Never select the host's top tier",
              'below your own tier', 'the probes you chose', 'Name one scratch folder'):
     for name in ('lead', 'revolver'):
         assert rule.lower() in ' '.join(review_cycle(name).split()).lower(), (name, rule)

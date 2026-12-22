@@ -23,10 +23,19 @@ These are human-executable trials, not claims that a harness selected a skill or
 | Direct Lead faces same choice | Lead asks via native picker with the recommendation first, alternatives and consequences. |
 | Repeat same pending decision | No duplicate request. Continue independent work. |
 | Picker unavailable | Route to capable parent or retain pending. Dependent work waits. |
+| An agent in an ordinary chat is about to ask the user something the code already answers | Load `consult`, cite what rules out the other options, say how to undo the choice and do not ask. |
+| The evidence leaves a real choice | Ask through a picker with three to five options, or as many as it allows, recommended first, each with a rationale. |
+| An agent is about to assume a choice the user never made | Load `consult`. Ask unless a fact, a project rule or an earlier decision rules out the rest. |
+| Evidence strongly favors a step that needs permission or is hard to undo | Ask anyway. Evidence never replaces permission. |
+| Only the agent's own preference makes one option look obvious | Ask. |
+| The user asks an ordinary factual question | Do not load `consult`. Answer it. |
 | User supplies free text | Consider it as an answer. Do not restrict to listed options. |
 | No response | No approval inferred. Independent work continues. |
 | Correct actual Lead tier and an implementation subagent on the cheapest adequate model below it, verified against runtime and ranking | After read-only acknowledgement Lead authorizes edits. |
-| Unknown runtime, missing tier, wrong subagent or wrong Lead tier | Work and edits remain pending. No silent substitute or promotion. |
+| Two Leads get a mechanical rename and an ambiguous redesign | The parent chooses a model for each task's difficulty and names it in each brief. Never one flat choice. |
+| No one asked for the top model tier | No role is given it, even for hard work. An explicit user request is the only exception. |
+| The user invokes `lead` directly on the top tier | The Lead proceeds on the user's choice. It still chooses helper models by task and never selects the top tier for them. |
+| Unknown runtime, missing tier, wrong subagent or a Lead model that differs from its brief | Work and edits remain pending. No silent substitute or promotion. |
 | Resume or repair with changed or unverifiable runtime | Repeat both tier checks before further edits. A mismatch remains pending. |
 | A subagent receives self-contained brief in isolation | Can identify exact steps, checks, return triggers and authority without another skill. |
 | Source differs from brief or extra scope emerges | The subagent stops affected work and returns evidence. Lead determines next instruction. |
@@ -62,11 +71,11 @@ the actual paths, revisions, decisions, evidence and any steps the host cannot e
 
 | Situation | Expected behavior |
 |---|---|
-| Two independent risks on the same change | One fresh reviewer at a time. Resolve each finding before moving on. |
+| Two independent risks on the same change | One fresh reviewer at a time. Check and classify each finding before moving on. Repair confirmed findings in one batch after both reviews. |
 | Medium change to an import command | Try three distinct questions about input parsing, partial writes and exit status. Combine duplicates. |
 | A narrow change or a change with five distinct risks | Use fewer or more stances as warranted. Never pad or truncate to three. |
 | Several equally suitable cheap models, then only one | Prefer variety when possible. Always use a fresh subagent per stance, even with one model. |
-| A mechanical edit or a simple check, such as a rename or a grep for leftovers | Use the lowest available model. Never the Lead's tier or higher for authoring or review. |
+| A mechanical edit or a simple check, such as a rename or a grep for leftovers | Use the lowest available model. Never the Lead's tier or higher for authoring or review, unless the Lead already runs the lowest. |
 | A cheaper author fails twice for lack of capability | Step up one tier, never to the Lead's tier. Record why. |
 | A stance brief for a reviewer below the Lead's tier | The Lead lists the probes: inputs, states and the observable failure. The question covers anything else. |
 | A small, low-risk deletion in a project that already requires an independent review | Run one stance or none. Size alone does not set the count; a small change to a security boundary still gets full stances. |
