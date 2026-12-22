@@ -88,6 +88,8 @@ for name in sorted(expected):
                 assert rule in ' '.join(payload.split()), (name, rule)
             assert 'standalone session link' not in payload and 'reopenable standalone' not in payload, name
             assert 'Archive only with explicit consent' in payload, name
+            assert 'Close a finished Lead without asking.' in payload, name
+            assert 'Everything else needs consent' in rules, name
             assert 'An advisor only advises.' in ' '.join(payload.split()), name
             assert 'Never promote' in payload, name
             for rule in ('Carry rules down word for word.', 'Report from the record.',

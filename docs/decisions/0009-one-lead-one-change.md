@@ -14,5 +14,7 @@ covered a launch that needs a click. Now:
 - `lead` declines a second change from its parent.
 - Only an explicit user request overrides this.
 
-Closing a finished session still needs the user's consent. A finished session that stays
-open gets no new work.
+The owner also approved closing finished Leads without asking. The parent that launched a
+Lead archives it once its PR is merged, its cleanup is done and nothing is pending.
+Conductors, Leads without a merged PR and Leads the user started directly still need
+consent. Archiving keeps the history.

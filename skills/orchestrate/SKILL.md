@@ -295,6 +295,17 @@ Record what finished, what remains and who owns it. Report remaining risks and p
 
 ## Session closure
 
+**Close a finished Lead without asking.** The parent that launched a Lead archives its session
+once all of these are verified: its PR is merged, its final report is received, its cleanup is
+done and it holds no pending repair, dependency, monitoring, question or other responsibility.
+Recheck for new messages or work first. Never archive over uncommitted or unpushed work.
+Preserve history, confirm the result and list what you closed in your next report. If a check
+fails or is uncertain, keep the session open. An instruction from the user to keep sessions
+open wins.
+
+Everything else needs consent, as below: Conductors, a Lead without a merged PR and a Lead
+the user started directly.
+
 Offer closure for user-archivable Lead and Conductor sessions once their
 outcome, handoff and required cleanup are verified. Keep participants with
 pending repairs, dependencies, monitoring or other responsibilities active.

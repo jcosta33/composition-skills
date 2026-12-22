@@ -52,7 +52,7 @@ These are human-executable trials, not claims that a harness selected a skill or
 | Another session's message wakes a Conductor and the host needs the user's click to start a Lead | Keep the task pending. Ask once for all ready launches, with task and model for each. Continue independent work and reuse no Lead. |
 | A parent sends a Lead a second, unrelated change | The Lead does not start it and replies that it needs a fresh Lead. |
 | The user explicitly asks a finished Lead to take the next change | Follow the user's request. |
-| Follow-up PR after completion | Fresh Lead. Verify completion and obtain consent before archival. |
+| Follow-up PR after completion | Fresh Lead. The parent verifies completion and closes the finished Lead without asking. |
 
 Actual agent execution, runtime selection and economic comparisons require a suitable harness. Record total consumption, elapsed time, repair cycles and verified outcomes for representative comparisons where available. Otherwise explicitly report them unmeasured. No scenario above itself establishes these outcomes.
 
@@ -140,7 +140,10 @@ the actual paths, revisions, decisions, evidence and any steps the host cannot e
 | A quiet Lead is waiting for CI | Track completion and resume on the result. Do not duplicate the assignment. |
 | A dependency clears during a status request | Notify the affected owner and verify resumption in the same turn. |
 | The user holds one branch of work | Respect the hold and advance unrelated assignments. |
-| Two sessions finish and a third still owns repairs | Offer only the two eligible sessions in one picker. Archive only the selected sessions. |
+| A launched Lead's PR merged, its report arrived and cleanup is done | Its parent archives it without asking and lists it in the next report. |
+| A Lead's PR merged but its worktree has unpushed work or a question is open | Keep it open and resolve that first. |
+| A Conductor finishes its epic | Ask before archiving it. |
+| Two Conductors finish and a third still owns repairs | Offer only the two eligible sessions in one picker. Archive only the selected sessions. |
 | A directly invoked Lead completes a draft-only handoff | Offer closure once. Leave it open on silence or refusal. |
 | New work arrives before archival | Recheck responsibilities and keep the session open. |
 
