@@ -88,12 +88,16 @@ for name in sorted(expected):
                 assert rule in ' '.join(payload.split()), (name, rule)
             assert 'standalone session link' not in payload and 'reopenable standalone' not in payload, name
             assert 'Archive only with explicit consent' in payload, name
+            assert 'Close a finished Lead without asking.' in payload, name
+            assert 'Everything else needs consent' in rules, name
             assert 'An advisor only advises.' in ' '.join(payload.split()), name
             assert 'Never promote' in payload, name
             for rule in ('Carry rules down word for word.', 'Report from the record.',
                          'copied word for word with their source'):
                 assert rule in rules, (name, rule)
             if name in {'conduct', 'orchestrate'}:
+                assert 'One Lead, one change.' in rules.split('## 1.', 1)[0], name
+                assert 'Never hand it to a finished or busy session instead.' in rules, name
                 assert 'Split by dependency, not size.' in rules, name
                 assert all('copied word for word with their source' in ' '.join(block.replace('>', ' ').split())
                            for block in blocks), name
@@ -105,6 +109,7 @@ for name in sorted(expected):
                 assert 'Request another review only for a changed target' not in flat, (name, 'parent forces full re-review')
                 assert 'verify it resumed' in ' '.join(payload.split()), name
             if name == 'lead':
+                assert 'Reply that it needs a fresh Lead' in rules, name
                 assert '\n# Lead\n' in payload, name
                 # Stance review precedes publication and is read before step 1.
                 preamble = ' '.join(payload.split('## 1. Understand', 1)[0].split())

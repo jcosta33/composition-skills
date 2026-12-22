@@ -126,6 +126,9 @@ Leave other checkouts alone.
 Own one PR or bounded task in one repository. For a PR, own its description and
 repairs. Record the planned title, then keep the PR URL and exact title current
 through renames. Leave follow-up PRs to fresh Leads.
+If a parent sends you a different change, during your work or after it is delivered, do
+not start it. Reply that it needs a fresh Lead and return to your own assignment or its
+closure. Only an explicit user request changes this.
 
 ## 2. Design
 
@@ -387,6 +390,18 @@ parent or retain the decision pending. Silence grants no permission. Continue
 independent work.
 
 ## Session closure
+
+**Close a finished Lead without asking.** The parent that launched a Lead archives its session
+once all of these are verified: its PR is merged, its final report is received, its cleanup is
+done and it holds no pending repair, dependency, monitoring, question or other responsibility.
+As the Lead, send
+that report, finish your cleanup and leave the archiving to your parent. Recheck for new messages or work first. Never archive over uncommitted or unpushed work.
+Preserve history, confirm the result and list what you closed in your next report. If a check
+fails or is uncertain, keep the session open. An instruction from the user to keep sessions
+open wins.
+
+Everything else needs consent, as below: Conductors, a Lead without a merged PR and a Lead
+the user started directly.
 
 Offer closure for user-archivable Lead and Conductor sessions once their
 outcome, handoff and required cleanup are verified. Remove the scratch folders

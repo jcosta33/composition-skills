@@ -91,7 +91,8 @@ visible `Conductor · EPIC-42 · Notifications`, the same Lead can use
 
 Orchestrators and Conductors follow up on idle work and resume it when blockers
 clear. Where archiving is available, the highest active participant asks before
-archiving completed Conductor or Lead sessions.
+archiving completed sessions. The exception is a Lead whose PR has merged and whose
+cleanup is done. The agent that started it closes it without asking.
 
 </details>
 
