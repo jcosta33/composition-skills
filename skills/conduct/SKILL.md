@@ -119,10 +119,17 @@ At startup and resumption, check each direct child's session title where visible
 Have the child correct any drift where renaming is supported.
 Record the session, verified model and confirmation with the assignment.
 Missing evidence, a mismatch or an unavailable model leaves the assignment pending.
-Correct the workspace or model before work starts. Never promote on failure,
-with one exception: if the evidence shows the model was not capable enough, step up one
-tier, never to the top tier unless the user explicitly asked.
+Correct the workspace or model before work starts. Never promote on failure.
 Respect project controls for publication, review, merge and cleanup.
+
+**Ask an advisor when stuck.** If the evidence shows a model is not capable enough for
+a problem, keep that agent's model and session. The stuck agent sends one focused question
+to a subagent or sibling session on a higher tier, with the goal, constraints, relevant
+evidence and what failed. If it cannot reach one, its parent asks for it. Never use the
+top tier as an advisor unless the user explicitly asks. If only the top tier is higher,
+route that choice up. An advisor only advises. It never edits, takes ownership, approves
+or counts as a review. The agent checks the advice against the evidence and keeps its own
+decisions. If the advice does not unblock it, report up.
 
 ### Assignment brief
 

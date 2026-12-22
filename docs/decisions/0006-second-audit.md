@@ -2,9 +2,10 @@
 
 - `consult` covers choices that matter to the user. Routine, reversible choices within
   delegated work stay with the agent. Without this it clashed with the coordination skills.
-- A Conductor or Orchestrator may step a child's model up one tier after a failure caused
-  by capability, never to the top tier unless the user asks. This narrows
-  [0004](0004-models-by-difficulty.md), which left a struggling child stuck.
+- "Never promote on failure" stands. A stuck Lead, Conductor or Orchestrator keeps its
+  model and session and asks an advisor on a higher tier one focused question. Changing the
+  model mid-task usually loses the prompt cache. The advisor is never the top tier
+  unless the user asks. It only advises and never counts as a review.
 - `panel` may recommend reversing a recorded decision when the evidence supports it. The
   owner still decides.
 - `lead`, `conduct` and `orchestrate` keep every rule. Their end-of-turn checks moved

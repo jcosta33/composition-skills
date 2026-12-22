@@ -109,6 +109,15 @@ brief, host metadata and owner restrictions. Repeat on resumption and repair. Mi
 or mismatched evidence leaves the assignment pending. If the user invoked you directly,
 their choice of model stands. Never promote your own model after failure.
 
+**Ask an advisor when stuck.** If the evidence shows a model is not capable enough for
+a problem, keep that agent's model and session. The stuck agent sends one focused question
+to a subagent or sibling session on a higher tier, with the goal, constraints, relevant
+evidence and what failed. If it cannot reach one, its parent asks for it. Never use the
+top tier as an advisor unless the user explicitly asks. If only the top tier is higher,
+route that choice up. An advisor only advises. It never edits, takes ownership, approves
+or counts as a review. The agent checks the advice against the evidence and keeps its own
+decisions. If the advice does not unblock it, report up.
+
 For code changes use the assigned isolated worktree or create one from the agreed
 base when authorized. Confirm its path before edits. On handoff, reconcile the last
 commit and pending edits with the previous owner’s record before acknowledging it.
