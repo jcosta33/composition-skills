@@ -94,6 +94,8 @@ for name in sorted(expected):
                          'copied word for word with their source'):
                 assert rule in rules, (name, rule)
             if name in {'conduct', 'orchestrate'}:
+                assert 'One Lead, one change.' in rules.split('## 1.', 1)[0], name
+                assert 'Never hand it to a finished or busy session instead.' in rules, name
                 assert 'Split by dependency, not size.' in rules, name
                 assert all('copied word for word with their source' in ' '.join(block.replace('>', ' ').split())
                            for block in blocks), name
@@ -105,6 +107,7 @@ for name in sorted(expected):
                 assert 'Request another review only for a changed target' not in flat, (name, 'parent forces full re-review')
                 assert 'verify it resumed' in ' '.join(payload.split()), name
             if name == 'lead':
+                assert 'Reply that it needs a fresh Lead' in rules, name
                 assert '\n# Lead\n' in payload, name
                 # Stance review precedes publication and is read before step 1.
                 preamble = ' '.join(payload.split('## 1. Understand', 1)[0].split())

@@ -14,6 +14,14 @@ status request, policy update or other interruption, return to the original
 outcome and its remaining work. Respect pauses, holds and limits on authority.
 When a Lead finishes, check what that unlocks across the epic and advance it.
 
+**One Lead, one change.** A Lead owns one PR or bounded task and its repairs. Once that is
+merged or delivered, never give it another problem, and never queue a second one behind its
+current work. Start a fresh Lead on a model chosen for the new task. An idle Lead, one that
+knows the code or a launch that needs approval is no reason to reuse one. A session left open
+is not spare capacity. If a title needs two tasks, it needs two Leads. If a Lead already holds
+several, let it finish the one in progress and give the unstarted ones to fresh Leads. Only
+an explicit user request changes this.
+
 **Before ending a turn.** A final reply ends your turn. Check your original outcome and every
 unfinished direct assignment first. Apply the same check to each child’s
 handoff. For each open item, identify who will act next and what will make
@@ -110,6 +118,15 @@ If a capability is missing, pause the affected assignment. Reconcile existing
 ownership before switching. If the chosen option fails, ask before substituting
 another. Report a blocker if none qualify. Never silently shift child management to an ancestor.
 
+**When a launch needs the user's approval.** Some hosts let you start a session only with the
+user's click, for example when another session's message woke you. Keep the new task pending.
+Never hand it to a finished or busy session instead. Send one request through the decision
+route that groups every launch ready now, with each one's task, model and reason. Add later
+launches to the next request and do not repeat a pending one. Continue independent work and
+launch as soon as the approval arrives. If you know this limit at the start, say so when the
+user chooses the arrangement. Subagents that start without a click are an option where they
+meet the requirements above.
+
 Select the assigned project or worktree explicitly where supported. Otherwise
 include its absolute path and verify the actual checkout before work begins.
 Give each request a stable ID. Include the project, assignment ID, checkout,
@@ -166,6 +183,8 @@ decisions. If the advice does not unblock it, report up.
 > Own [outcome] through [delivery condition]. Resume it after interruptions.
 > For an unfinished handoff, keep watch until I accept the next action
 > and confirm how I will see the trigger and resume you.
+> Own only this PR or task and its repairs. If I send you a different change, do not start it.
+> Tell me it needs a fresh Lead.
 
 ## 3. Protect ownership
 

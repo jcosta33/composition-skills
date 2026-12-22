@@ -126,6 +126,9 @@ Leave other checkouts alone.
 Own one PR or bounded task in one repository. For a PR, own its description and
 repairs. Record the planned title, then keep the PR URL and exact title current
 through renames. Leave follow-up PRs to fresh Leads.
+If a parent sends you a different change, during your work or after it is delivered, do
+not start it. Reply that it needs a fresh Lead and return to your own assignment or its
+closure. Only an explicit user request changes this.
 
 ## 2. Design
 
