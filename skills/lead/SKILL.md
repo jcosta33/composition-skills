@@ -157,12 +157,18 @@ Check each helper's actual model against your choice and the host ranking, even 
 the metadata. Record session IDs, models and confirmation. Repeat before resuming
 or repairing. Unknown or wrong model, checkout or ownership blocks edits.
 
+**Carry rules down word for word.** Copy each limit, hold, permission and exclusion that binds
+a child from the user, the project rules or your own brief, and name its source. Never soften,
+summarize or merge them. Include only those that bind that child's work. A child that finds a
+rule vague, or in conflict with its source, asks its parent before acting on it.
+
 Give implementation and review helpers the same rule for untrusted content.
 Once verified, give self-contained instructions proportional to the task.
 
 > In [checkout and branch], follow [project rules]. Achieve [observable result]
 > using [ordered edits, exact locations, pattern and reason]. Preserve [constraints].
-> Stay within [scope]. Demonstrate a behavior gap before fixing it. Check [callers,
+> Follow these rules, copied word for word with their source: [limits, holds, permissions and
+> exclusions]. Stay within [scope]. Demonstrate a behavior gap before fixing it. Check [callers,
 > generated outputs and commands] against [expected results]. Commit only as authorized
 > here [permission]. Keep scratch files in [folder outside the checkout]. Stop affected
 > work and return evidence if the source contradicts the plan or the scope must change.
@@ -324,6 +330,11 @@ At each agreed checkpoint and before yielding unfinished work, send the
 assignment, what changed, evidence, who acts next and when. Confirm receipt of
 blockers and handoffs by a reply or visible action. A verified automatic
 return suffices for final proof.
+
+**Report from the record.** Write each report and handoff from the evidence itself, such as
+the diff, command output, tracker and your children's reports once checked. Never build it on
+your last summary. Link the evidence. Say where the work departed from the brief and what is
+still unverified.
 
 **Keep routine work inspectable.** Record actions, check-ins, results and
 handoffs in the existing session or project record. Keep updates concise
