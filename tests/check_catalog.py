@@ -92,6 +92,16 @@ for name in sorted(expected):
             assert 'Everything else needs consent' in rules, name
             assert 'An advisor only advises.' in ' '.join(payload.split()), name
             assert 'Never promote' in payload, name
+            for old_rule in ('At each agreed checkpoint', 'check every unfinished direct assignment',
+                             'Check back by [deadline]', 'immediately relay changes to timing'):
+                assert old_rule not in rules, (name, old_rule)
+            assert 'Do not acknowledge informational messages.' in rules, name
+            assert 'inspect only the affected assignment' in rules, name
+            if receivers[name]:
+                assert all('No routine check-ins.' in block for block in blocks), name
+                assert 'Never run validations yourself' in rules, name
+            else:
+                assert 'No routine check-ins.' in rules, name
             for rule in ('Carry rules down word for word.', 'Report from the record.',
                          'copied word for word with their source'):
                 assert rule in rules, (name, rule)

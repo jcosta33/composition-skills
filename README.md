@@ -35,18 +35,24 @@ name, such as `/lead` in Claude Code or `$lead` in Codex.
 | Scope | Start with | Example request |
 | --- | --- | --- |
 | One PR or task | [`/lead`](skills/lead/SKILL.md) | Add a Mute button to a thread. Test it and open a draft PR. |
-| One epic | [`/conduct`](skills/conduct/SKILL.md) | Bring the mute control and alert filter specs together. Verify both changes as one feature. |
+| One epic | [`/conduct`](skills/conduct/SKILL.md) | Bring the mute control and alert filter specs together. Assign one Lead to test them together. |
 | Several epics | [`/orchestrate`](skills/orchestrate/SKILL.md) | Coordinate comments and notifications. Agree on how mentions should behave in muted threads. |
 
 The Notifications Conductor gives one Lead the mute control and another the
-alert filter. The Conductor verifies that muting a thread stops alerts. The
+alert filter. The second Lead also checks that muting a thread stops alerts. The
 Collaboration Orchestrator coordinates with the Comments Conductor to
 resolve what happens when someone mentions a muted participant.
 
 **Briefs travel down.** Give each participant an outcome, boundaries and a way to
 tell when the job is done. Limits and permissions are copied word for word at every
-level. **Questions travel up.** Each parent checks the evidence and resolves what it can. Only the highest active participant brings a remaining
-decision to you through a picker.
+level. **Questions travel up.** Each participant decides within their scope, using
+evidence and an advisor when useful. Only the highest active participant brings
+a remaining decision to you through a picker.
+
+**Most of the time, coordinators wait.** Leads run the checks. A Lead fixing a
+failing test keeps it local. A change that affects both Leads goes to their
+Conductor. The Orchestrator gets involved when it affects another epic.
+Routine progress stays available in the session or project record.
 
 ## Inside a Lead’s task
 
@@ -89,8 +95,10 @@ opens, the title becomes `Lead · EPIC-42 · #318: Add thread muting`. Under a
 visible `Conductor · EPIC-42 · Notifications`, the same Lead can use
 `Lead · #318: Add thread muting`. Omit the epic ID when there isn't one.
 
-Orchestrators and Conductors follow up on idle work and resume it when blockers
-clear. Where archiving is available, the highest active participant asks before
+Each wait has an owner and a way to resume. A missed result calls for checking
+that assignment. Quiet work needs no status rounds.
+
+Where archiving is available, the highest active participant asks before
 archiving completed sessions. The exception is a Lead whose PR has merged and whose
 cleanup is done. The agent that started it closes it without asking.
 

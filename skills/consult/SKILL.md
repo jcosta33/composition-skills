@@ -6,14 +6,16 @@ description: Called by the user, settles the question from evidence. Also use be
 # Consult
 
 Consult means consult the evidence. If the user called this skill, settle their question and
-answer with a verdict. If you started it yourself, send
-what the evidence leaves open to the user, as below. The decision stays with its owner either way.
+answer with a verdict. If you started it yourself, route open questions to the person
+authorized to decide, as below.
 
 ## Check the evidence
 
 This covers choices that matter to the user. Make routine, reversible choices yourself within the
 work and authority they gave you, without a question or a report. Answer ordinary factual questions
-directly.
+directly. When working under a brief, settle decisions delegated to your role. Ask your direct
+parent only for what falls outside that authority. Only the highest active participant can ask
+the user. Delegation never replaces a required permission.
 
 1. Restate the question without the answer the asker seems to prefer, and say what evidence would
    decide it. Look at that evidence before weighing the preference.
@@ -40,12 +42,15 @@ question they mean only if you cannot tell.
 
 ## When you start it yourself
 
+Apply these steps to user choices outside your delegated authority.
+
 3. Always ask when the choice involves permission, something hard to undo, spending, a change of
    goal or scope, a matter of taste the user would care about, or reversing something the user decided. An answer the user
    already gave for this exact case counts. Evidence about what they might want does not.
 4. Otherwise skip the question only when you can cite a fact, a project rule or an earlier decision
    by the user that rules out every other option. If only your own preference rules them out, ask.
-   When you skip, tell the user what you chose, what ruled out the rest and how to undo it.
+   When you skip, record the choice, why and how to undo it. Include it in the next relevant
+   reply without sending a separate update.
 5. Send an open choice, with evidence, alternatives, recommendation and consequences, through active
    participants to the highest one. Each applies steps 1 to 4. Only the highest asks the user.
 6. Ask through a native picker, one material choice at a time. Offer three to five distinct options,
